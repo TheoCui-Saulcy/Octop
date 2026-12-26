@@ -68,6 +68,17 @@ def test_deepseek_harness_builtin_defaults(
     assert runners["deepseek_harness"]["tool_parse_mode"] == "update_detail"
 
 
+def test_atomcode_builtin_defaults(
+    acp_store: tuple[ACPSettingsStore, AgentRepo, int],
+) -> None:
+    store, _, user_id = acp_store
+    runners = store.load_runners(user_id=user_id)
+    assert runners["atomcode"]["command"] == "atomcode"
+    assert runners["atomcode"]["args"] == ["acp"]
+    assert runners["atomcode"]["trusted"] is True
+    assert runners["atomcode"]["tool_parse_mode"] == "update_detail"
+
+
 def test_saved_cursor_runner_trusts_workspace_at_runtime() -> None:
     config = runtime_acp_config(
         {

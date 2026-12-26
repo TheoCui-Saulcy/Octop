@@ -35,6 +35,7 @@ _BUILTIN_RUNNERS = frozenset(
         "qwen_code",
         "antigravity",
         "deepseek_harness",
+        "atomcode",
     }
 )
 _ALLOWED_PARSE_MODES = frozenset({"call_title", "update_detail", "call_detail"})

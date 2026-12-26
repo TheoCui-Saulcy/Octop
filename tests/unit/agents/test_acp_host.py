@@ -253,6 +253,25 @@ async def test_deepseek_harness_launches_with_acp_subcommand(
         assert "dsh acp" in result["scripts"][plat]
 
 
+@pytest.mark.asyncio
+async def test_atomcode_launches_with_acp_subcommand(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(acp_host, "_platform_key", lambda: "darwin")
+    monkeypatch.setattr(acp_host, "_which", lambda name, env: f"/bin/{name}")
+
+    async def ok(command: str, args: list[str], env: dict[str, str]) -> tuple[bool, str]:
+        assert command == "atomcode"
+        assert args == ["acp"]
+        assert env
+        return True, ""
+
+    monkeypatch.setattr(acp_host, "_handshake", ok)
+    result = await acp_host.acp_host_status(runner="atomcode", locale="en")
+    assert result["status"] == "ready"
+    assert result["docs_url"] == "https://github.com/atomgit-atomcode/atomcode#installation"
+    for plat in ("linux", "darwin", "win32"):
+        assert "npm install -g @atomgit.com/atomcode@latest" in result["scripts"][plat]
+
+
 def test_windows_agy_bin_is_on_the_probe_path(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

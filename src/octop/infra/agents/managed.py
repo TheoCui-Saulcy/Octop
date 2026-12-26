@@ -84,6 +84,7 @@ _RUNNER_PROJECT_ROOTS: dict[str, str] = {
     "qwen_code": ".qwen",
     "antigravity": ".agents",
     "deepseek_harness": ".dsh",
+    "atomcode": ".atomcode",
 }
 _DEFAULT_PROJECT_ROOT = ".octop"
 

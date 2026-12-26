@@ -42,6 +42,16 @@ def test_antigravity_modes_match_advertised_ids() -> None:
     assert yolo_session_mode_id("antigravity") == ""
 
 
+def test_atomcode_modes_match_advertised_ids() -> None:
+    assert [mode.id for mode in session_modes("atomcode")] == [
+        "build",
+        "accept_edits",
+        "bypass",
+        "plan",
+    ]
+    assert yolo_session_mode_id("atomcode") == "bypass"
+
+
 def test_explicit_plan_beats_a_yolo_expert_default() -> None:
     config = {
         "managed_runner": "codebuddy",

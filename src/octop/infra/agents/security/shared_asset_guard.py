@@ -66,6 +66,7 @@ _PROTECTED_DIR_SEGMENTS = frozenset(
         ".pi",
         ".qwen",
         ".dsh",
+        ".atomcode",
     }
 )
 

@@ -216,6 +216,37 @@ _CATALOG: dict[str, tuple[AcpSessionMode, ...]] = {
             "Plans carefully before executing a task.",
         ),
     ),
+    # Ids advertised by ``atomcode acp`` session/new.
+    "atomcode": (
+        _mode(
+            "build",
+            "执行",
+            "Build",
+            "默认模式，执行它判定为有风险的操作前先询问。",
+            "The default. Asks before actions it considers risky.",
+        ),
+        _mode(
+            "accept_edits",
+            "接受编辑",
+            "Accept edits",
+            "文件修改不再询问，敏感文件和危险命令仍会询问。",
+            "Approves file edits without asking. Still asks for sensitive files and risky commands.",
+        ),
+        _mode(
+            "bypass",
+            "自动",
+            "Auto",
+            "跳过所有审批。",
+            "Skips all approval prompts.",
+        ),
+        _mode(
+            "plan",
+            "规划",
+            "Plan",
+            "只读分析，不改文件，也不运行命令。",
+            "Read-only. Blocks file edits and shell commands.",
+        ),
+    ),
 }
 
 

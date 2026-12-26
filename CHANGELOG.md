@@ -6,6 +6,9 @@
 
 ## [Unreleased]
 
+### 新增
+- ACP 新增内置 AtomCode Runner（`atomcode acp`），含主机探测、安装脚本与托管专家会话模式。
+
 ## [1.0.3] - 2026-12-25
 
 ### 新增

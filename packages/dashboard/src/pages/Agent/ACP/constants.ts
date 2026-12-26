@@ -8,6 +8,7 @@ import piIcon from "@/assets/acp/pi.png";
 import qwenIcon from "@/assets/acp/qwen.svg";
 import antigravityIcon from "@/assets/acp/antigravity.svg";
 import deepseekIcon from "@/assets/providers/deepseek.png";
+import atomcodeIcon from "@/assets/acp/atomcode.svg";
 import customRunnerIcon from "@/assets/providers/custom-provider.svg";
 
 /** Built-in ACP runner ids (order preserved in the grid). */
@@ -22,6 +23,7 @@ export const BUILTIN_RUNNER_ORDER = [
   "qwen_code",
   "antigravity",
   "deepseek_harness",
+  "atomcode",
 ] as const;
 
 export type BuiltinRunnerKey = (typeof BUILTIN_RUNNER_ORDER)[number];
@@ -41,6 +43,7 @@ export const RUNNER_ICONS: Record<string, string> = {
   qwen_code: qwenIcon,
   antigravity: antigravityIcon,
   deepseek_harness: deepseekIcon,
+  atomcode: atomcodeIcon,
 };
 
 export const RUNNER_LABEL_KEYS: Record<string, string> = {
@@ -54,6 +57,7 @@ export const RUNNER_LABEL_KEYS: Record<string, string> = {
   qwen_code: "acp.runner_qwen_code",
   antigravity: "acp.runner_antigravity",
   deepseek_harness: "acp.runner_deepseek_harness",
+  atomcode: "acp.runner_atomcode",
 };
 
 export const RUNNER_INTRO_KEYS: Record<string, string> = {
@@ -67,6 +71,7 @@ export const RUNNER_INTRO_KEYS: Record<string, string> = {
   qwen_code: "acp.intro_qwen_code",
   antigravity: "acp.intro_antigravity",
   deepseek_harness: "acp.intro_deepseek_harness",
+  atomcode: "acp.intro_atomcode",
 };
 
 export function runnerIcon(key: string): string {
@@ -95,6 +100,7 @@ export const RUNNER_INSTALL_COMMANDS: Partial<
   qwen_code: "npm install -g @qwen-code/qwen-code@latest",
   antigravity: "curl -fsSL https://antigravity.google/cli/install.sh | bash",
   deepseek_harness: "npm install -g @deepseek-ai/dsh@latest",
+  atomcode: "npm install -g @atomgit.com/atomcode@latest",
 };
 
 export function runnerInstallCommand(key: string): string | null {

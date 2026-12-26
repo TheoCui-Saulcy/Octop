@@ -118,6 +118,9 @@ def test_runner_project_dirs() -> None:
     assert managed_project_root("deepseek_harness") == ".dsh"
     assert managed_skill_dir("deepseek_harness") == ".dsh/skills"
     assert managed_subagent_dir("deepseek_harness") == ".dsh/agents"
+    assert managed_project_root("atomcode") == ".atomcode"
+    assert managed_skill_dir("atomcode") == ".atomcode/skills"
+    assert managed_subagent_dir("atomcode") == ".atomcode/agents"
 
 
 def test_require_managed_fields() -> None:

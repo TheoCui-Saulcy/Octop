@@ -254,6 +254,28 @@ _CATALOG: dict[str, _RunnerSpec] = {
             ),
         },
     ),
+    "atomcode": _RunnerSpec(
+        command="atomcode",
+        args=("acp",),
+        requires=(),
+        docs_url="https://github.com/atomgit-atomcode/atomcode#installation",
+        label_zh="AtomCode",
+        label_en="AtomCode",
+        scripts={
+            "linux": _posix(
+                "npm install -g @atomgit.com/atomcode@latest\n"
+                "# Requires Node.js 18+. Install Node.js if npm is not on PATH."
+            ),
+            "darwin": _posix(
+                "npm install -g @atomgit.com/atomcode@latest\n"
+                "# Requires Node.js 18+. Install Node.js if npm is not on PATH."
+            ),
+            "win32": _win(
+                "npm install -g @atomgit.com/atomcode@latest\n"
+                "# Requires Node.js 18+. Install Node.js if npm is not on PATH."
+            ),
+        },
+    ),
 }
 
 
